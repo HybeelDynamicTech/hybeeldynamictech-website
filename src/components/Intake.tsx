@@ -11,7 +11,13 @@ const groups = [
   ["services", "goals"],
   ["budget", "readiness", "timeline"],
 ] as const;
-export default function Intake({ initial }: { initial?: string }) {
+export default function Intake({
+  initial,
+  budget,
+}: {
+  initial?: string;
+  budget?: string;
+}) {
   const [step, setStep] = useState(0),
     [b, set] = useState<Brief>({
       name: "",
@@ -24,7 +30,7 @@ export default function Intake({ initial }: { initial?: string }) {
       stage: "",
       services: services.filter((x) => x.id === initial).map((x) => x.id),
       goals: "",
-      budget: "",
+      budget: s.options.budget.find((x) => x === budget) ?? "",
       readiness: "",
       timeline: "",
     }),

@@ -50,7 +50,19 @@ export const site = {
     openForm: "Open Jotform",
     serviceCTA: "Discuss this service",
     projectCTA: "Plan a similar project",
+    from: "From",
+    pricingLabel: "Pricing",
+    pricingTitle: "Starting prices, before we talk.",
+    pricingCopy:
+      "Every project is quoted after a short brief, but these packages show where most projects begin. Prices are in USD and cover one focused release.",
+    pricingNote:
+      "Final quotes depend on scope. You approve the price and milestones before any work starts.",
+    popular: "Most requested",
+    timeframe: "Typical delivery",
+    packageCTA: "Start with this package",
   },
+  price: (amount: number, plus = false) =>
+    "$" + amount.toLocaleString("en-US") + (plus ? "+" : ""),
   selected: "Preselected for you. You can change services in step 3.",
   estimate: (hours: number, rate: number, fraction: number) =>
     "Recovering " +
@@ -211,6 +223,55 @@ export const site = {
   failure:
     "We couldn’t confirm delivery. Your answers are still here. Retry or send your summary directly.",
 };
+// Placeholder starting prices in USD. Adjust to your real rates.
+// `budget` must match one of site.options.budget so the intake form is prefilled.
+export const packages = [
+  {
+    id: "starter",
+    name: "Starter",
+    price: 150,
+    plus: false,
+    budget: "$100–$300",
+    time: "3–5 days",
+    summary: "One focused fix to get you moving.",
+    items: [
+      "A landing page, logo refresh or single automation",
+      "One round of revisions",
+      "Launch walkthrough",
+    ],
+  },
+  {
+    id: "launch",
+    name: "Launch",
+    price: 450,
+    plus: false,
+    budget: "$301–$500",
+    time: "1–2 weeks",
+    featured: true,
+    summary: "A complete release for a new or growing business.",
+    items: [
+      "Multi-page website or AI workflow with CRM",
+      "Two rounds of revisions",
+      "Analytics and conversion tracking",
+      "14 days of post-launch support",
+    ],
+  },
+  {
+    id: "growth",
+    name: "Growth",
+    price: 1000,
+    plus: true,
+    budget: "$1,000+",
+    time: "3–6 weeks",
+    summary: "Software, automation and marketing working together.",
+    items: [
+      "Custom web app, store or SaaS build",
+      "Connected AI agents and automations",
+      "Lead generation campaign setup",
+      "Milestone reviews and 30 days of support",
+    ],
+  },
+];
 export const services = [
   {
     id: "ai",
@@ -218,6 +279,7 @@ export const services = [
     title: "AI Services & Automation",
     problem: "Repetitive admin",
     pack: "AI workflow sprint",
+    from: 300,
     outcome: "Route new leads before the next one lands.",
     items: [
       "Custom AI agents",
@@ -231,6 +293,7 @@ export const services = [
     title: "Programming, Web & App Development",
     problem: "A slow site or missing app",
     pack: "Web & product launch",
+    from: 400,
     outcome: "Make buying or booking simple on every screen.",
     items: [
       "Custom websites and SaaS platforms",
@@ -244,6 +307,7 @@ export const services = [
     title: "Digital Marketing & Lead Generation",
     problem: "Too few qualified leads",
     pack: "Lead generation sprint",
+    from: 250,
     outcome: "See which campaigns turn interest into paid work.",
     items: [
       "Sales funnels and paid ads",
@@ -257,6 +321,7 @@ export const services = [
     title: "Video, Animation & Audio Production",
     problem: "Videos that lose attention",
     pack: "Campaign video kit",
+    from: 150,
     outcome: "Show the value of your product in the opening seconds.",
     items: [
       "AI promotional videos",
@@ -270,6 +335,7 @@ export const services = [
     title: "Graphics, Branding & UI/UX Design",
     problem: "Inconsistent branding",
     pack: "Brand & interface kit",
+    from: 200,
     outcome: "Make your brand recognizable from the ad to checkout.",
     items: [
       "Brand identity and guidelines",
@@ -283,6 +349,7 @@ export const services = [
     title: "Writing, Translation & Consulting",
     problem: "An unclear message or tech plan",
     pack: "Strategy & localization review",
+    from: 100,
     outcome: "Explain technical products in language buyers understand.",
     items: [
       "Conversion copywriting",

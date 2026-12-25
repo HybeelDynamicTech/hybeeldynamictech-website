@@ -419,6 +419,72 @@ dialog {
 .card .btn:hover {
   transform: translateX(4px);
 }
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.cardTop h3 {
+  margin-top: 0;
+}
+.from {
+  font: 600 12px var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #a1bbc9;
+  border: 1px solid var(--edge);
+  border-radius: 30px;
+  padding: 6px 12px;
+}
+.from b {
+  color: var(--mint);
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  margin-left: 2px;
+}
+.tiers {
+  margin-top: 36px;
+  align-items: stretch;
+}
+.tier .amount {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 22px 0 4px;
+  color: white;
+  font: 700 clamp(40px, 4vw, 54px)/1 var(--display);
+  letter-spacing: -0.05em;
+}
+.tier .amount span {
+  font: 600 12px var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #a1bbc9;
+}
+.tier .eta {
+  font-size: 14px;
+  border-top: 1px solid var(--edge);
+  padding-top: 14px;
+  margin-bottom: 0;
+}
+.tier .eta b {
+  color: white;
+}
+.tier.featured {
+  border-color: #7ef2ee80;
+  box-shadow: 0 0 40px #00d2ff14;
+}
+.badge {
+  font: 700 11px var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  background: var(--mint);
+  color: #02131f;
+  border-radius: 30px;
+  padding: 5px 11px;
+  white-space: nowrap;
+}
 .project {
   height: 175px;
   width: 100%;

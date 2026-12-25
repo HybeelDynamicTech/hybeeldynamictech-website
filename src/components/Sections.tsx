@@ -18,7 +18,7 @@ import {
   Timer,
   ListChecks,
 } from "lucide-react";
-import { site as s, services, projects } from "@/data/siteConfig";
+import { site as s, services, projects, packages } from "@/data/siteConfig";
 import { Reveal, Start } from "./Shell";
 const icons: Record<string, typeof Bot> = {
   ai: Bot,
@@ -115,7 +115,12 @@ export function Grid({ work = false, page = false }) {
                   </>
                 ) : (
                   <>
-                    <Icon size={32} />
+                    <div className="cardTop">
+                      <Icon size={32} />
+                      <span className="from">
+                        {s.ui.from} <b>{s.price(x.from)}</b>
+                      </span>
+                    </div>
                     <h3>{x.title}</h3>
                     <p>{x.outcome}</p>
                     <ul>
@@ -136,6 +141,47 @@ export function Grid({ work = false, page = false }) {
             );
           })}
       </div>
+    </Reveal>
+  );
+}
+export function Pricing() {
+  return (
+    <Reveal>
+      <small>{s.ui.pricingLabel}</small>
+      <h2>{s.ui.pricingTitle}</h2>
+      <p>{s.ui.pricingCopy}</p>
+      <div className="cards tiers">
+        {packages.map((p) => (
+          <article
+            key={p.id}
+            className={"panel card tier" + (p.featured ? " featured" : "")}
+            aria-labelledby={"tier-" + p.id}
+          >
+            <div className="cardTop">
+              <h3 id={"tier-" + p.id}>{p.name}</h3>
+              {p.featured && <span className="badge">{s.ui.popular}</span>}
+            </div>
+            <p className="amount">
+              <span>{s.ui.from}</span>
+              {s.price(p.price, p.plus)}
+            </p>
+            <p>{p.summary}</p>
+            <ul>
+              {p.items.map((item) => (
+                <li key={item}>
+                  <Check size={16} />
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <p className="eta">
+              {s.ui.timeframe}: <b>{p.time}</b>
+            </p>
+            <Start budget={p.budget} label={s.ui.packageCTA} />
+          </article>
+        ))}
+      </div>
+      <p className="note">{s.ui.pricingNote}</p>
     </Reveal>
   );
 }

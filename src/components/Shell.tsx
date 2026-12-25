@@ -33,12 +33,13 @@ const icons = {
   Telegram: SiTelegram,
   Whop,
 };
-export function Start({ id = "", label = s.start }) {
+export function Start({ id = "", budget = "", label = s.start }) {
+  const query = new URLSearchParams({
+    ...(id && { service: id }),
+    ...(budget && { budget }),
+  }).toString();
   return (
-    <Link
-      className="btn"
-      href={"/start-project" + (id ? "?service=" + encodeURIComponent(id) : "")}
-    >
+    <Link className="btn" href={"/start-project" + (query ? "?" + query : "")}>
       {label}
       <ArrowUpRight size={19} />
     </Link>

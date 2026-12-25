@@ -4,8 +4,14 @@ export const metadata = { title: site.start };
 export default async function Project({
   searchParams,
 }: {
-  searchParams: Promise<{ service?: string }>;
+  searchParams: Promise<{ service?: string; budget?: string }>;
 }) {
-  const { service } = await searchParams;
-  return <Intake key={service} initial={service} />;
+  const { service, budget } = await searchParams;
+  return (
+    <Intake
+      key={(service ?? "") + (budget ?? "")}
+      initial={service}
+      budget={budget}
+    />
+  );
 }
