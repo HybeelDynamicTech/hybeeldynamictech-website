@@ -158,6 +158,69 @@ export function Trust() {
     </Reveal>
   );
 }
+export function Team() {
+  const { team } = s;
+  return (
+    <Reveal>
+      <small>{team.label}</small>
+      <h2>{team.heading}</h2>
+      <p>{team.intro}</p>
+      <div className="team">
+        {team.members.map((m) => {
+          const initials = m.name
+            .split(/\s+/)
+            .map((w) => w[0])
+            .join("")
+            .slice(0, 2)
+            .toUpperCase();
+          const links = m.links.filter(([, url]) => url);
+          return (
+            <article key={m.name} className="panel member">
+              {m.photo ? (
+                <img
+                  className="portrait"
+                  src={m.photo}
+                  alt={"Portrait of " + m.name}
+                  width={320}
+                  height={400}
+                  loading="lazy"
+                />
+              ) : (
+                <div className="portrait monogram" aria-hidden="true">
+                  {initials}
+                </div>
+              )}
+              <div>
+                <small>{m.role}</small>
+                <h3>{m.name}</h3>
+                <span className="note">{m.location}</span>
+                <p>{m.bio}</p>
+                {links.length > 0 && (
+                  <ul className="social">
+                    {links.map(([label, url]) => (
+                      <li key={label}>
+                        <a
+                          className="line"
+                          href={url}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          {label}
+                          <ArrowUpRight size={16} />
+                          <span className="sr-only"> (opens in a new tab)</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </Reveal>
+  );
+}
 export function Process() {
   const [step, set] = useState(0);
   return (
