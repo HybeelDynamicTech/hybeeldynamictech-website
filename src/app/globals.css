@@ -842,3 +842,52 @@ progress {
       box-shadow 0.3s;
   }
 }
+.team {
+  display: grid;
+  gap: 20px;
+  margin-top: 36px;
+}
+.member {
+  display: grid;
+  grid-template-columns: minmax(180px, 280px) 1fr;
+  gap: clamp(24px, 3vw, 48px);
+  align-items: center;
+}
+.member h3 {
+  margin-top: 10px;
+}
+.member .note {
+  margin-top: 6px;
+}
+.member .social a {
+  font-size: 15px;
+  padding-top: 0;
+}
+.portrait {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 1px solid var(--edge);
+  background: var(--bg);
+}
+.monogram {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 clamp(56px, 7vw, 96px) var(--display);
+  letter-spacing: -0.06em;
+  color: var(--mint);
+  background:
+    linear-gradient(var(--edge) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, var(--edge) 1px, transparent 1px) 0 0 / 24px 24px,
+    var(--bg);
+}
+@media (max-width: 700px) {
+  .member {
+    grid-template-columns: 1fr;
+  }
+  .portrait {
+    max-width: 260px;
+  }
+}

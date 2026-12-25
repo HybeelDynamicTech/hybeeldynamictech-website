@@ -1,5 +1,5 @@
 import { site as s } from "@/data/siteConfig";
-import { Process, Trust } from "@/components/Sections";
+import { Process, Team, Trust } from "@/components/Sections";
 import { Reveal, Start } from "@/components/Shell";
 export const metadata = { title: s.nav[3][0] };
 export default function About() {
@@ -11,6 +11,7 @@ export default function About() {
         <p>{s.story}</p>
         <Start />
       </Reveal>
+      <Team />
       <Process />
       <Trust />
     </>

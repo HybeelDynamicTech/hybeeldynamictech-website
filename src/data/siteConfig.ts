@@ -131,6 +131,28 @@ export const site = {
   about: "One team from first sketch to first sale.",
   story:
     "At HybeelDynamicTech, we start with what happens after a customer clicks. We trace the steps from that first visit to a purchase or booking, then design the website, software and follow-up around the gaps. You get one point of contact and a clear view of what ships next.",
+  // Replace the placeholder name, bio and photo below. Put photos in
+  // public/images/team/ and set photo to e.g. "/images/team/founder.jpg".
+  // Leave photo empty to show initials instead. Add more people to the list as the team grows.
+  team: {
+    label: "The people behind the work",
+    heading: "You work directly with the founder.",
+    intro:
+      "No account managers or hand-offs. The person who scopes your project is the person who builds it and answers your messages.",
+    members: [
+      {
+        name: "Founder Name",
+        role: "Founder & Lead Engineer",
+        location: "Lagos, Nigeria · Serving US & Africa",
+        bio: "Write two or three sentences here about your background: where you trained, what you built before starting HybeelDynamicTech, and the kind of problems you enjoy solving for clients.",
+        photo: "",
+        links: [
+          ["LinkedIn", ""],
+          ["X", "https://www.x.com/HybeelTech"],
+        ],
+      },
+    ],
+  },
   process: [
     [
       "Discover",
